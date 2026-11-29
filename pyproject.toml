@@ -1,0 +1,28 @@
+[project]
+name = "handbook-assistant"
+version = "0.1.0"
+description = "Permission-aware RAG assistant over the GitLab handbook"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "docling>=2.154.0",
+    "fastapi[standard]>=0.165.0",
+    "openai>=3.60.0",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.9",
+    "pydantic-settings>=2.16.3",
+    "tiktoken>=0.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

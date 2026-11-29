@@ -1,0 +1,15 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg18
+    environment:
+      POSTGRES_USER: handbook
+      POSTGRES_PASSWORD: handbook
+      POSTGRES_DB: handbook
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
