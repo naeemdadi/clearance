@@ -1,18 +1,27 @@
 [project]
-name = "handbook-assistant"
+name = "clearance"
 version = "0.1.0"
-description = "Permission-aware RAG assistant over the GitLab handbook"
+description = "Permission-aware RAG over internal docs. Role-based access enforced in the API and by Postgres row-level security, with citations and a leakage test suite."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.20.1",
     "docling>=2.154.0",
     "fastapi[standard]>=0.165.0",
     "openai>=3.60.0",
     "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.9",
     "pydantic-settings>=2.16.3",
+    "sqlalchemy>=2.1.9",
     "tiktoken>=0.14.0",
 ]
+
+[project.scripts]
+db-generate = "clearance.migrate:generate"
+db-migrate = "clearance.migrate:migrate"
+db-rollback = "clearance.migrate:rollback"
+db-status = "clearance.migrate:status"
+db-check = "clearance.migrate:check"
 
 [dependency-groups]
 dev = [
@@ -26,3 +35,7 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.alembic]
+script_location = "%(here)s/migrations"
+file_template = "%%(year)d_%%(month).2d_%%(day).2d_%%(rev)s_%%(slug)s"

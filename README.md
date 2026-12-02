@@ -8,10 +8,23 @@ A permission-aware question-answering assistant over [GitLab's public handbook](
 
 ```bash
 cp .env.example .env            # add your OpenAI key and pick an LLM model
-docker compose up -d            # Postgres 18 + pgvector, schema applied on first start
-./scripts/fetch_handbook.sh     # sparse clone of the week 9 corpus, pinned to one commit
+docker compose up -d            # Postgres 18 + pgvector
 uv sync
+uv run db-migrate               # create the schema
+./scripts/fetch_handbook.sh     # sparse clone of the week 9 corpus, pinned to one commit
 ```
+
+### Database commands
+
+| Command | What it does |
+| --- | --- |
+| `uv run db-generate "add x"` | Autogenerate a migration from model changes in `src/clearance/db.py` |
+| `uv run db-migrate` | Apply all pending migrations |
+| `uv run db-rollback` | Undo the last migration |
+| `uv run db-status` | Show the current revision |
+| `uv run db-check` | Fail if the models and the database have drifted |
+
+Read every generated migration before running it. Autogenerate misses some things, like extensions.
 
 ## Status
 
