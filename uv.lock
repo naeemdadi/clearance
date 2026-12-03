@@ -216,6 +216,7 @@ dependencies = [
     { name = "pgvector" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic-settings" },
+    { name = "pyyaml" },
     { name = "sqlalchemy" },
     { name = "tiktoken" },
 ]
@@ -235,6 +236,7 @@ requires-dist = [
     { name = "pgvector", specifier = ">=0.5.1" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.9" },
     { name = "pydantic-settings", specifier = ">=2.16.3" },
+    { name = "pyyaml", specifier = ">=6.0.4" },
     { name = "sqlalchemy", specifier = ">=2.1.9" },
     { name = "tiktoken", specifier = ">=0.14.0" },
 ]
