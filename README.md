@@ -28,7 +28,7 @@ Read every generated migration before running it. Autogenerate misses some thing
 
 ## Status
 
-Week 9 baseline in progress. See [PLAN.md](PLAN.md).
+Week 9 baseline in progress.
 
 ## Results
 
